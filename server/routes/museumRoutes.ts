@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
 import {
   GALLERY_ITEMS,
   HERITAGE_STORIES,
@@ -9,6 +11,35 @@ import {
 } from '../data/museumDataset.js';
 
 export const museumRouter = Router();
+
+const HALL_OF_FAME_IMAGE_EXTENSIONS = new Set(['.avif', '.gif', '.jpeg', '.jpg', '.png', '.webp']);
+
+/**
+ * GET /api/hall-of-fame
+ */
+museumRouter.get('/hall-of-fame', async (_req, res) => {
+  const imageDirectory = path.resolve(process.cwd(), 'public', 'hall-of-fame');
+
+  try {
+    const files = await readdir(imageDirectory);
+    const images = files
+      .filter((file) => HALL_OF_FAME_IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()))
+      .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }))
+      .map((file) => `/hall-of-fame/${encodeURIComponent(file)}`);
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ images });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ images: [] });
+      return;
+    }
+
+    console.error('Failed to read the Hall of Fame image directory:', error);
+    res.status(500).json({ error: 'Unable to load Hall of Fame images.' });
+  }
+});
 
 /**
  * GET /api/turbans

@@ -44,6 +44,11 @@ export function Footer() {
                   Archival Gallery
                 </Link>
               </li>
+              <li>
+                <Link to="/hall-of-fame" className="hover:text-[#F6F1E7] transition-colors">
+                  Hall of Fame
+                </Link>
+              </li>
             </ul>
           </div>
 

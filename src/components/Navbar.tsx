@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Stories', to: '/stories' },
   { label: 'The Film', to: '/film' },
   { label: 'Craft', to: '/craft' },
+  { label: 'Hall of Fame', to: '/hall-of-fame' },
 ];
 
 export function Navbar() {
