@@ -14,6 +14,7 @@ import { MapPage } from './pages/MapPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { FilmPage } from './pages/FilmPage';
 import { HallOfFamePage } from './pages/HallOfFamePage';
+import { AboutAuthorPage } from './pages/AboutAuthorPage';
 import { BackToTopButton } from './components/BackToTopButton';
 
 function ScrollToTop() {
@@ -47,6 +48,7 @@ function MuseumShell() {
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/hall-of-fame" element={<HallOfFamePage />} />
           <Route path="/film" element={<FilmPage />} />
+          <Route path="/about-author" element={<AboutAuthorPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

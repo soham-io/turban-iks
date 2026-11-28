@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Stories', to: '/stories' },
   { label: 'The Film', to: '/film' },
   { label: 'Craft', to: '/craft' },
+  { label: 'About Author', to: '/about-author' },
   { label: 'Hall of Fame', to: '/hall-of-fame' },
 ];
 
@@ -49,7 +50,7 @@ export function Navbar() {
           PAGDI
         </Link>
 
-        {/* Zone 2: 6 concise single-line nav links */}
+        {/* Zone 2: concise single-line nav links */}
         <nav
           aria-label="Primary Museum Navigation"
           className="hidden lg:flex items-center gap-7 text-sm font-medium"
